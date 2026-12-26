@@ -92,7 +92,9 @@ class MundusRecastPlugin : Plugin() {
                 PropertyManager.debugRenderer = DebugRenderer(cam)
             }
 
-            PropertyManager.debugRenderer!!.render(PropertyManager.sceneGraph)
+            for (component in PropertyManager.debugRenderComponents) {
+                PropertyManager.debugRenderer!!.render(component)
+            }
         }
     }
 
