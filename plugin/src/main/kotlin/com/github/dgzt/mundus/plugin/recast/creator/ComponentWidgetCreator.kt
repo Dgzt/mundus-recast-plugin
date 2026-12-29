@@ -33,6 +33,8 @@ object ComponentWidgetCreator {
     private var runningNavMeshGenerating: NavMeshGeneratingModel? = null
 
     fun setup(component: RecastNavMeshComponent, rootWidget: RootWidget) {
+        PropertyManager.debugRenderComponents.putIfAbsent(component, Array())
+
         var newNavMeshWidgetRootCell: RootWidgetCell? = null
         val alreadyNavMeshesWidgetRootCell = rootWidget.addEmptyWidget()
         alreadyNavMeshesWidgetRootCell.grow()
@@ -62,13 +64,15 @@ object ComponentWidgetCreator {
     private fun addAlreadyNavMeshes(component: RecastNavMeshComponent, rootWidget: RootWidget) {
         val navMeshAssets = component.navMeshAssets
         for (navMeshAsset in navMeshAssets) {
-            rootWidget.addLabel(navMeshAsset.asset.properties.get(AssetPropertyConstants.NAVMEESH_NAME))
+            val name = navMeshAsset.asset.properties.get(AssetPropertyConstants.NAVMEESH_NAME)
+            rootWidget.addLabel(name)
             rootWidget.addEmptyWidget().grow()
             val debugRenderWidget = rootWidget.addEmptyWidget()
             debugRenderWidget.setPad(0f, RIGHT_PAD, 0f, 0f).setAlign(WidgetAlign.RIGHT)
-            initDebugRenderButton(component, debugRenderWidget.rootWidget, false)
+            val debugRendererVisible = PropertyManager.debugRenderComponents[component]!!.contains(name, false)
+            initDebugRenderButton(component, name, debugRenderWidget.rootWidget, debugRendererVisible)
             rootWidget.addTextButton("X") {
-                PropertyManager.debugRenderComponents.removeValue(component, true)
+                PropertyManager.debugRenderComponents[component]!!.removeValue(name, false)
                 PropertyManager.assetManager.deleteAsset(navMeshAsset.asset)
                 navMeshAssets.removeValue(navMeshAsset, true)
                 rootWidget.clearWidgets()
@@ -78,17 +82,17 @@ object ComponentWidgetCreator {
         }
     }
 
-    private fun initDebugRenderButton(component: RecastNavMeshComponent, rootWidget: RootWidget, debugRendererVisible: Boolean) {
+    private fun initDebugRenderButton(component: RecastNavMeshComponent, name: String, rootWidget: RootWidget, debugRendererVisible: Boolean) {
         rootWidget.clearWidgets()
         if (debugRendererVisible) {
             rootWidget.addTextButton("-") {
-                PropertyManager.debugRenderComponents.removeValue(component, true)
-                initDebugRenderButton(component, rootWidget, false)
+                PropertyManager.debugRenderComponents[component]!!.removeValue(name, false)
+                initDebugRenderButton(component, name, rootWidget, false)
             }
         } else {
             rootWidget.addTextButton("0") {
-                PropertyManager.debugRenderComponents.add(component)
-                initDebugRenderButton(component, rootWidget, true)
+                PropertyManager.debugRenderComponents[component]!!.add(name)
+                initDebugRenderButton(component, name, rootWidget, true)
             }
         }
 

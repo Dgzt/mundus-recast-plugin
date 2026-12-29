@@ -92,8 +92,8 @@ class MundusRecastPlugin : Plugin() {
                 PropertyManager.debugRenderer = DebugRenderer(cam)
             }
 
-            for (component in PropertyManager.debugRenderComponents) {
-                PropertyManager.debugRenderer!!.render(component)
+            for ((component, navMeshNames) in PropertyManager.debugRenderComponents) {
+                PropertyManager.debugRenderer!!.render(component, navMeshNames)
             }
         }
     }

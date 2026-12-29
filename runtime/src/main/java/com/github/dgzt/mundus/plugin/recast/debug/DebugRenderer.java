@@ -79,6 +79,21 @@ public class DebugRenderer {
     }
 
     /**
+     * Renders the named nav meshes of the recast nav mesh component.
+     *
+     * @param component The recast nav mesh component.
+     * @param navMeshNames The names of the nav meshes to render.
+     */
+    public void render(final RecastNavMeshComponent component, final Array<String> navMeshNames) {
+        for (int i = 0; i < navMeshNames.size; ++i) {
+            final NavMeshAsset navMeshAsset = component.findNavMeshAssetByName(navMeshNames.get(i));
+            if (navMeshAsset != null) {
+                recastDebugDraw.debugDrawNavMeshPolysWithFlags(navMeshAsset.getNavMeshData().getNavMesh(), 1);
+            }
+        }
+    }
+
+    /**
      * Checks if the debug renderer is enabled.
      *
      * @return True if enabled, false otherwise.

@@ -13,5 +13,6 @@ object PropertyManager {
     lateinit var toasterManager: ToasterManager
     lateinit var sceneGraph: SceneGraph
     var debugRenderer: DebugRenderer? = null
-    val debugRenderComponents = Array<RecastNavMeshComponent>()
+    /** Names of the debug rendered nav meshes per component. */
+    val debugRenderComponents = mutableMapOf<RecastNavMeshComponent, Array<String>>()
 }
