@@ -1,6 +1,5 @@
 package com.github.dgzt.mundus.plugin.recast.converter;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.OrderedMap;
@@ -51,9 +50,9 @@ public class RecastNavMesComponentConverter implements CustomComponentConverter 
     @Override
     public Component convert(final GameObject gameObject, final OrderedMap<String, String> orderedMap, final ObjectMap<String, Asset> objectMap) {
         final RecastNavMeshComponent component = new RecastNavMeshComponent(gameObject);
-        Gdx.app.log("objectMap", "" + objectMap.size);
-        if (objectMap.entries().hasNext) {
-            final CustomAsset customAsset = (CustomAsset) objectMap.entries().next().value;
+
+        for (final ObjectMap.Entry<String, Asset> entry : objectMap.entries()) {
+            final CustomAsset customAsset = (CustomAsset) entry.value;
 
             try {
                 final NavMesh navMesh = NavMeshIO.load(customAsset.getFile());
