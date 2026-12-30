@@ -64,7 +64,7 @@ object ComponentWidgetCreator {
     private fun addAlreadyNavMeshes(component: RecastNavMeshComponent, rootWidget: RootWidget) {
         val navMeshAssets = component.navMeshAssets
         for (navMeshAsset in navMeshAssets) {
-            val name = navMeshAsset.asset.properties.get(AssetPropertyConstants.NAVMEESH_NAME)
+            val name = navMeshAsset.name
             rootWidget.addLabel(name)
             rootWidget.addEmptyWidget().grow()
             val debugRenderWidget = rootWidget.addEmptyWidget()

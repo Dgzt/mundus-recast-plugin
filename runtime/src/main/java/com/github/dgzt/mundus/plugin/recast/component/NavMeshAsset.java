@@ -2,6 +2,7 @@ package com.github.dgzt.mundus.plugin.recast.component;
 
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Array;
+import com.github.dgzt.mundus.plugin.recast.consant.AssetPropertyConstants;
 import com.github.jamestkhan.recast.NavMeshData;
 import com.github.jamestkhan.recast.Pathfinder;
 import com.mbrlabs.mundus.commons.assets.CustomAsset;
@@ -19,6 +20,15 @@ public class NavMeshAsset {
         this.navMeshData = navMeshData;
 
         pathfinder = new Pathfinder(navMeshData);
+    }
+
+    /**
+     * Returns the name of the NavMesh.
+     *
+     * @return The name of the NavMesh.
+     */
+    public String getName() {
+        return asset.getProperties().get(AssetPropertyConstants.NAVMEESH_NAME);
     }
 
     /**

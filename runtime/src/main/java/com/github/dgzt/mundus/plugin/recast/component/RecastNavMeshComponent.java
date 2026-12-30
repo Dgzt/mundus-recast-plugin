@@ -38,7 +38,7 @@ public class RecastNavMeshComponent extends AbstractComponent {
         for (int i = 0; i < navMeshAssets.size; ++i) {
             final NavMeshAsset navMeshAsset = navMeshAssets.get(i);
 
-            if (name.equals(navMeshAsset.getAsset().getProperties().get(AssetPropertyConstants.NAVMEESH_NAME))) {
+            if (name.equals(navMeshAsset.getName())) {
                 return navMeshAsset;
             }
         }
